@@ -634,6 +634,293 @@ input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(-
 }
 @media (max-width:340px){.top #acct{grid-column:1/-1}.top .seg{grid-column:1/-1;grid-row:3;justify-self:end}.acct .btn.sm{padding:8px 10px}}
 
+/* Ventanas (glosario, confirmaciones) por encima de la barra inferior: en celular la hoja inferior quedaba tapada por la barra */
+.overlay{z-index:30}
+/* ===== Modalidades: comida rápida primero, «Crea tu propio negocio» y PRÓXIMAMENTE ===== */
+.picks.picks5{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pick.destacada{border-color:var(--accent);box-shadow:0 6px 20px rgba(10,120,148,.16)}
+.pick.t-propio{border-color:var(--coral)} .pick.t-propio em{background:var(--coral);color:#1F2A37}
+.tag-p{align-self:flex-start;margin:4px 16px 0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--accent-soft);color:var(--marca);border-radius:999px;padding:3px 10px}
+.tag-p.nuevo{background:var(--coral-soft);color:#A2321F}
+.pick.soon{position:relative;cursor:default;border-style:dashed;background:#FAFCFD;box-shadow:none}
+.pick.soon .scene{filter:grayscale(.75) brightness(1.05);opacity:.72}
+.pick.soon b,.pick.soon>div>span{color:var(--ink2)}
+.pick.soon em.prox{background:var(--sunk);color:var(--ink2);font-weight:600;gap:6px;white-space:nowrap;font-size:14px}
+.cinta{position:absolute;top:44px;right:-72px;width:250px;text-align:center;transform:rotate(45deg);background:linear-gradient(90deg,#1E3A6E,#2B5BA8);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.16em;padding:7px 0;box-shadow:0 3px 10px rgba(30,58,110,.35);z-index:1;pointer-events:none;border-top:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.35)}
+.pick.soon:hover{border-color:var(--line);box-shadow:none}
+.pick span.cinta{color:#fff;padding:7px 0;font-size:12.5px}
+@media (max-width:760px){.picks.picks5{grid-template-columns:minmax(0,1fr)}.tag-p{margin:0 0 2px}.pick span.cinta{top:10px;left:10px;right:auto;width:auto;transform:none;border-radius:999px;font-size:11px;letter-spacing:.12em;padding:5px 11px}}
+/* ===== Asistente «Crea tu propio negocio» ===== */
+.crea{gap:14px}
+.crea-h h2{display:flex;align-items:center;gap:8px;font-size:clamp(20px,4.6vw,26px)}
+.crea-h h2 .ico{color:var(--coral)}
+.np-barra{height:8px;border-radius:4px;background:var(--sunk);overflow:hidden;margin-top:10px}.np-barra i{display:block;height:100%;background:linear-gradient(90deg,var(--turquesa),var(--coral));transition:width .3s}
+.np-pasos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+.np-pasos button{all:unset;box-sizing:border-box;width:100%;min-height:52px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;border-radius:12px;cursor:pointer;font-size:12px;font-weight:600;color:var(--mute);text-align:center}
+.np-pasos button[disabled]{cursor:default;opacity:.55}
+.np-pasos i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--sunk);color:var(--ink2);font-size:13px}
+.np-pasos i .ico{width:15px;height:15px}
+.np-pasos li.ok i{background:var(--accent-soft);color:var(--accent)} .np-pasos li.on i{background:var(--coral);color:#fff} .np-pasos li.on button{color:var(--ink)}
+.np-pasos button:focus-visible{outline:3px solid var(--celeste)}
+.np-sec,.np-item,.np-live{display:flex;flex-direction:column;gap:12px}
+.np-h{font-size:17px;display:flex;align-items:center;gap:8px}
+.np-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}.np-grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.np-grid .full{grid-column:1/-1}
+.np-f{display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:var(--ink2);min-width:0}
+.np-f>span:first-child{font-weight:600;color:var(--ink)} .np-f small{color:var(--mute);font-size:12px;font-weight:400}
+.np-f input,.np-f select,.np-f textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:44px;width:100%;min-width:0}
+.np-f textarea{resize:vertical}
+.np-in{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.np-in input{border:0;border-radius:0;flex:1}.np-in i{font-style:normal;display:grid;place-items:center;padding:0 10px;background:var(--sunk);color:var(--ink2);font-size:13px;white-space:nowrap}
+.np-in:focus-within{outline:3px solid var(--celeste);outline-offset:1px}
+.np-chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:600;color:var(--ink)}
+.np-chips{display:flex;flex-wrap:wrap;gap:8px}
+.np-chip{position:relative}.np-chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.np-chip span{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;border:2px solid var(--line);background:var(--surface);font-size:22px}
+.np-chip.col span{border-color:#fff;box-shadow:0 0 0 2px var(--line)}
+.np-chip input:checked+span{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral-soft)} .np-chip.col input:checked+span{box-shadow:0 0 0 3px var(--ink)}
+.np-chip input:focus-visible+span{outline:3px solid var(--celeste);outline-offset:2px}
+.np-prev .scene{max-width:420px;border-radius:14px;border:1px solid var(--line)}
+.np-item-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;cursor:pointer;min-height:44px}
+details.np-item>summary{list-style:none} details.np-item>summary::-webkit-details-marker{display:none}
+details.np-item>summary>b::after{content:" ▾";color:var(--mute)} details.np-item[open]>summary>b::after{content:" ▴"}
+.np-sum{font-size:13px;color:var(--ink2)}
+.np-del{color:var(--bad)!important}
+.np-rec{display:flex;flex-direction:column;gap:8px;background:var(--sunk);border-radius:12px;padding:12px}
+.np-rec-f{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:8px;align-items:center}
+.np-x{min-width:44px}
+.np-add{align-self:flex-start}
+.np-msg{border-radius:12px;padding:12px 14px;font-size:14px}.np-msg ul{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.np-msg.err{background:var(--bad-soft);border:1px solid #F3B4AA}.np-msg.av{background:var(--warn-soft)}.np-msg.ok{background:#E1F6E8}.np-msg.bien{background:#E1F6E8}
+.np-nav{position:sticky;bottom:calc(var(--nav-h) + 8px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;justify-content:space-between;gap:10px;background:rgba(245,250,253,.94);backdrop-filter:blur(6px);padding:10px;border:1px solid var(--line);border-radius:14px;box-shadow:var(--sombra)}
+.np-nav .btn{flex:1 1 0;max-width:260px}
+.np-nav .btn[aria-disabled="true"]{opacity:.55}
+.rsm.rsm3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.np-medidor{height:12px;background:var(--sunk);border-radius:6px;overflow:hidden}.np-medidor i{display:block;height:100%;background:var(--accent)}.np-medidor.mal i{background:var(--bad)}
+.np-esc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.np-escc{position:relative;display:flex;flex-direction:column;gap:6px;cursor:pointer;border:2px solid var(--line)}
+.np-escc input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.np-escc.on{border-color:var(--coral);background:#FFF6F3}.np-escc:focus-within{outline:3px solid var(--celeste)}
+.np-escc b{font-family:var(--display);font-size:17px}.np-escc>span{color:var(--ink2);font-size:13.5px}
+.np-escc dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin:4px 0 0;font-size:13px}.np-escc dt{color:var(--mute)}.np-escc dd{margin:0;font-family:var(--mono)}
+.np-rev-h{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;align-items:center}.np-rev-h .scene{border-radius:12px}
+.np-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.np-lista li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:4px 0;font-size:14px}
+.np-lista small{display:block;color:var(--mute);font-size:12px;font-weight:400}.np-lista b{text-align:right;font-family:var(--mono);font-weight:500}
+.np-aj .np-precios{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.np-aj .np-f small{display:block}
+.np-aj label.np-f{flex-direction:column;align-items:stretch;gap:4px}
+.np-tabla{margin-top:6px}
+@media (max-width:960px){.np-esc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Revisión móvil: al enfocar o desplazar hacia un campo, que no quede detrás de la barra inferior ni de los botones del asistente */
+html{scroll-padding-bottom:calc(var(--nav-h) + 24px);scroll-padding-top:12px}
+html:has(.np-nav){scroll-padding-bottom:calc(var(--nav-h) + 100px)}
+.np-rev .link,.np-rev-g .link{min-width:44px;padding:0 6px;text-align:center}
+.tasks i{font-size:12px;line-height:12px}
+@media (max-width:760px){
+ body:has(.crea input:focus,.crea select:focus,.crea textarea:focus) .bnav{display:none} /* mientras se escribe en el asistente, el teclado ya ocupa la pantalla */
+ .pick span.cinta{font-size:12px}
+}
+@media (max-width:420px){.crea .np-rec-f{grid-template-columns:minmax(0,1fr) 56px}.crea .np-rec-f>label:first-child{grid-column:1/-1}.np-rec-f .np-in input{min-width:0}}
+@media (max-width:340px){.np-pasos{display:none}}
+/* 9 pasos: en un celular angosto no caben 9 botones de 44 px en una fila; van en dos filas (5 + 4) */
+@media (min-width:341px) and (max-width:480px){.np-pasos{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important}.np-pasos button{min-height:44px;padding:4px 2px}}
+/* Evaluación antes de abrir e informe «Así podría funcionar tu negocio» */
+.np-nav-d{display:flex;gap:10px;flex:2 1 auto;justify-content:flex-end}.np-nav-d .btn{flex:1 1 0;max-width:260px}
+.np-como{border:1px solid var(--line);border-radius:10px;background:var(--sunk);font-size:13.5px}
+.np-como>summary{cursor:pointer;padding:10px 12px;font-weight:600;color:var(--ink2);min-height:44px;box-sizing:border-box;display:flex;align-items:center}
+.np-como>div{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px}.np-como p{margin:0}
+.np-informe{display:flex;flex-direction:column;gap:18px}
+.np-inf-h{display:flex;flex-direction:column;gap:8px}.np-inf-h h2{margin:0;font-family:var(--display);font-size:24px}.np-inf-h .sub{margin:0;color:var(--ink2)}
+.np-inf-s{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.np-inf-s h3{display:flex;align-items:center;gap:10px;margin:0;font-size:18px}.np-inf-s h4{margin:6px 0 0;font-size:15px}.np-inf-s p{margin:0}
+.np-inf-n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--blue-soft);color:var(--ink);font-size:13px;font-weight:700;font-family:var(--body)}
+.np-inf-frase{font-size:16px;line-height:1.45}
+.np-inf-l,.np-crit{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.np-inf-l li,.np-crit li{padding-left:24px;position:relative}.np-inf-l li:before,.np-crit li:before{position:absolute;left:0;font-weight:700}
+.np-inf-l li.si:before,.np-crit li.si:before{content:"✓";color:var(--good)}.np-inf-l li.no:before,.np-crit li.no:before{content:"✗";color:var(--bad)}
+.np-crit li{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px dashed var(--line);padding-bottom:5px}.np-crit small{color:var(--ink2);font-family:var(--mono);font-size:12.5px}
+.np-crit li.no.rojo span{color:var(--bad);font-weight:600}
+.rsm.np-inf-k{grid-template-columns:repeat(3,minmax(0,1fr))}
+.np-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}.np-inf-t{min-width:0}.np-inf-t td small{display:block}
+.np-esc-t th{font-size:13px}.np-esc-t td.np-r-alto{color:var(--bad);font-weight:700}.np-esc-t td.np-r-medio{color:#8A5A00;font-weight:700}.np-esc-t td.np-r-bajo{color:var(--good);font-weight:700}
+.np-riesgos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.np-riesgo{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;background:var(--surface)}.np-riesgo p{font-size:13.5px}
+.np-riesgo-h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.np-nivel{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}.np-nivel.alto{background:var(--bad-soft);color:#A2321F}.np-nivel.medio{background:var(--warn-soft);color:#7A4600}.np-nivel.bajo{background:#E1F6E8;color:#1F6B3F}
+.np-riesgo-b{display:block;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--bad) var(--v),var(--sunk) var(--v))}
+.np-recs{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:14.5px}
+.np-recs3{gap:12px}.np-rec{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);break-inside:avoid;page-break-inside:avoid}.np-rec p{margin:0 0 6px}.np-rec p:last-child{margin:0}.np-rk{display:block;width:fit-content;font-size:11.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;border-radius:6px;padding:1px 7px;margin:0 0 3px;border:1px solid var(--line);color:var(--ink2)}.np-rk-a{color:var(--ink);border-color:currentColor}.np-sub{margin:14px 0 6px;font-size:15px}.np-roi-t td:first-child{min-width:8em}
+.np-veredicto{border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}.np-veredicto b{display:flex;align-items:center;gap:8px;font-size:17px}.np-veredicto p{margin:0;font-size:14px}
+.np-veredicto.np-v-mini{padding:6px 12px;align-self:flex-start;margin:0}.np-veredicto.np-v-mini b{font-size:14.5px;font-family:var(--body)}
+.np-veredicto.v-ok{background:#E1F6E8;border:1px solid #9CD7B2}.np-veredicto.v-aj{background:var(--warn-soft);border:1px solid #E8C27A}.np-veredicto.v-mal{background:var(--bad-soft);border:1px solid #F3B4AA}
+.np-barras{margin:0}.np-barras svg{width:100%;height:auto;max-height:150px;color:var(--ink2)}.np-barras rect.pos{fill:var(--good)}.np-barras rect.neg{fill:var(--bad)}.np-barras text{fill:var(--ink2)}
+.np-barras figcaption{font-size:12.5px;color:var(--mute)}
+.np-inf-acc{border-top:1px solid var(--line);padding-top:12px}
+/* Guía «Cómo abrir tu negocio legalmente» */
+.np-guia{display:flex;flex-direction:column;gap:12px}
+.np-leyenda{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.np-tt{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;line-height:1.5;white-space:nowrap;vertical-align:middle}
+.np-tt.obligatorio{background:var(--blue-soft);color:#1B4F86}.np-tt.condicionado{background:var(--purple-soft);color:#5B3A91}.np-tt.recomendacion{background:#E1F6E8;color:#1F6B3F}.np-tt.pendiente{background:var(--warn-soft);color:#7A4600;border:1px dashed #D9A440}
+.np-tram{border:1px solid var(--line);border-radius:12px;background:var(--surface)}.np-tram.completado{border-color:#9CD7B2}.np-tram.proceso{border-color:#E8C27A}
+.np-tram>summary{cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;min-height:52px;box-sizing:border-box;list-style:none}.np-tram>summary::-webkit-details-marker{display:none}
+.np-tram-t{display:flex;flex-direction:column;align-items:flex-start;gap:3px;flex:1;min-width:0}.np-tram-t b{font-size:15px}
+.np-est{font-size:12px;font-weight:700;color:var(--ink2);white-space:nowrap}.np-est.completado{color:var(--good)}.np-est.proceso{color:#8A5A00}
+.np-tram-b{padding:0 12px 12px;display:flex;flex-direction:column;gap:10px;font-size:14px}.np-tram-b h4{margin:0;font-size:14.5px}
+.np-que{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
+.np-dl{margin:0;display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:6px 14px}.np-dl dt{font-weight:700;color:var(--ink2)}.np-dl dd{margin:0}.np-dl ul{margin:0;padding-left:18px}
+.np-fuentes a{overflow-wrap:anywhere}
+.np-fuentes small,.np-esc-t th small{font-size:12px}
+.np-simple{background:var(--sunk);border-radius:10px;padding:8px 12px;font-size:14.5px;line-height:1.5}
+.np-tag.np-mas{background:#E1F6E8;color:#1F6B3F}.np-tag.np-menos{background:var(--warn-soft);color:#7A4600}
+.np-sens-t td small,.np-plato-t td small{display:block;font-size:12px;color:var(--mute)}.np-sens-t td,.np-sens-t th{vertical-align:top;white-space:normal}.np-sens-t td:first-child{min-width:7.5em}.np-sens-t b{white-space:nowrap}.np-s-riesgo{color:var(--bad);font-weight:700}.np-s-ajustes{color:#8A5A00;font-weight:700}.np-s-viable{color:var(--good);font-weight:700}
+.np-sueldo{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}.np-sueldo h4{margin:0 0 6px}
+.np-comp{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}.np-comp h4{margin:0 0 6px}
+.np-alertas{border:1px solid var(--line);border-left:4px solid #C98A00;border-radius:10px;padding:8px 12px;margin:10px 0}.np-alertas h4{margin:0 0 4px}.np-alertas ul{margin:0;padding-left:18px}.np-alertas li{margin:4px 0}
+.np-estado{max-width:260px}
+.np-modal{max-width:900px;max-height:calc(100dvh - 40px);overflow:auto;padding:16px}
+.np-modal-h{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-16px;background:var(--surface);padding:6px 0;z-index:1}
+.np-ev-p .head{flex-wrap:wrap}
+@media (max-width:760px){.np-riesgos{grid-template-columns:minmax(0,1fr)}.np-dl{grid-template-columns:minmax(0,1fr)}.np-dl dt{margin-top:4px}.np-inf-h h2{font-size:21px}.np-nav-d{gap:6px}.np-nav-d .btn{padding-inline:8px;font-size:14px}.np-esc-t td,.np-esc-t th{padding:5px 3px}
+ .rsm.np-inf-k{grid-template-columns:minmax(0,1fr)}.np-inf-t td,.np-inf-t th{padding:5px 4px}.np-esc-t td,.np-esc-t th{font-size:12px}.np-modal{padding:12px}.overlay:has(.np-modal){padding:8px}}
+@page{margin:12mm}
+@media print{
+ body.imprimir-informe *{visibility:hidden!important}
+ body.imprimir-informe #np-informe,body.imprimir-informe #np-informe *{visibility:visible!important}
+ body.imprimir-informe #np-informe{position:absolute;left:0;top:0;width:100%;border:0;box-shadow:none;padding:0}
+ body.imprimir-informe .no-print{display:none!important}
+ body.imprimir-informe .np-como>summary{list-style:none;font-size:12px;font-weight:700;color:var(--mute);padding:8px 12px 2px;min-height:0;margin:0;break-after:avoid;page-break-after:avoid}body.imprimir-informe .np-como>summary::-webkit-details-marker{display:none}
+ /* las secciones largas pueden partirse entre páginas (antes se pasaban enteras a la página siguiente y dejaban medias páginas vacías);
+    lo que no se parte: títulos (van con su contenido), filas de tablas, recuadros explicativos, tarjetas y gráficos */
+ body.imprimir-informe .np-inf-s{break-inside:auto}
+ body.imprimir-informe .np-inf-s h3,body.imprimir-informe .np-inf-s h4{break-after:avoid;page-break-after:avoid}
+ body.imprimir-informe tr,body.imprimir-informe .np-simple,body.imprimir-informe .np-msg,body.imprimir-informe .rsm,body.imprimir-informe .np-riesgo,body.imprimir-informe .np-barras,body.imprimir-informe .np-veredicto,body.imprimir-informe .np-alertas,body.imprimir-informe .np-crit li,body.imprimir-informe .np-inf-h{break-inside:avoid;page-break-inside:avoid}
+ body.imprimir-informe #np-informe{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.imprimir-informe .np-tw{overflow:visible}
+}
+/* Sugerencias por tipo de negocio, explicación del inventario y costeo de cada plato */
+.np-tag{display:inline-block;vertical-align:middle;margin-left:6px;font-family:var(--body);font-size:12px;font-weight:600;letter-spacing:.02em;border-radius:999px;padding:2px 9px;line-height:1.5}
+.np-tag.sug{background:var(--blue-soft);color:#1B4F86;border:1px dashed #8DB7E0}
+.np-tag.sug.ed{background:var(--warn-soft);color:#7A4600;border-style:solid;border-color:#E8C27A}
+.np-tag.tuyo{background:var(--coral-soft);color:#A2321F}
+.np-item.np-sug{border-style:dashed;background:#FBFDFF}
+.np-usos{margin:0}
+.rsm.np-inv>div{gap:6px}
+.np-exp{margin:0;font-size:13px;line-height:1.45;color:var(--ink)}
+.np-msg p{margin:6px 0 0}.np-msg .btns{margin-top:8px}
+.np-cost{margin:2px 0 0}.np-cost td,.np-cost th{font-size:13px}
+.np-cost tr.np-falta-f td{color:var(--bad);font-family:var(--body);text-align:left}
+.rsm.np-rent{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px}
+.np-rec-f.falta select{border-color:var(--bad);background:var(--bad-soft)}
+.np-ideas{gap:10px}
+.np-idea{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;border:1px dashed #8DB7E0;border-radius:12px;padding:10px 12px;background:#FBFDFF}
+.np-idea>div:first-child{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 260px}
+.np-idea small{font-size:12.5px;color:var(--ink2)}
+.np-idea .np-falta{color:#9A3A1C;font-weight:600}.np-idea .np-tiene{color:var(--good);font-weight:600}
+@media (max-width:760px){.rsm.np-rent{grid-template-columns:repeat(2,minmax(0,1fr))}.np-cost td:nth-child(2){white-space:normal}.np-idea .btns{width:100%}.np-idea .btn{flex:1 1 100%}}
+/* Celular en horizontal (poca altura): los botones del asistente van al final de la página para no tapar un tercio de la pantalla */
+@media (max-height:500px){.np-nav{position:static}html:has(.np-nav){scroll-padding-bottom:calc(var(--nav-h) + 24px)}}
+@media (max-width:760px){
+ .np-pasos{grid-template-columns:repeat(9,minmax(0,1fr));gap:2px}.np-pasos span{display:none}
+ .np-grid,.np-grid.g3,.rsm.rsm3{grid-template-columns:minmax(0,1fr)}
+ .np-esc{grid-template-columns:minmax(0,1fr)}
+ .np-rev-h{grid-template-columns:minmax(0,1fr)}
+ .np-rec-f{grid-template-columns:minmax(0,1fr) minmax(0,.8fr) auto}
+ .np-nav{padding:8px}
+}
+
+/* V5.3: ubicación, modalidades, frecuencias, unidades y plan de compras */
+.np-modos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.np-modo{display:flex;flex-direction:column;gap:4px;border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;background:var(--surface)}
+.np-modo.on{border-color:var(--brand,#0A7894);background:color-mix(in srgb,var(--brand,#0A7894) 7%,var(--surface))}
+.np-modo input{position:absolute;opacity:0;pointer-events:none}.np-modo b{font-size:15px;color:var(--ink)}.np-modo span{font-size:13px;color:var(--ink2)}
+.np-modo:focus-within{outline:2px solid var(--brand,#0A7894);outline-offset:2px}
+.np-tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
+.np-alq{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.np-alq>summary{cursor:pointer;padding:6px 0}
+.np-zonas tr.on td{background:color-mix(in srgb,var(--brand,#0A7894) 9%,transparent);font-weight:600}
+.np-resp{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--line);white-space:nowrap}
+.np-resp.r-suficiente{background:#DDF3E6;color:#14603A}.np-resp.r-limitado{background:#FFF0CC;color:#7A5200}.np-resp.r-insuficiente,.np-resp.r-sin-datos{background:#FBE0DC;color:#8E2A1C}
+.np-zona,.np-recz{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
+.np-zona h4,.np-recz h4,.np-plan h4{margin:4px 0 8px;font-size:15px}.np-zona h5{margin:12px 0 4px;font-size:13.5px}
+.np-recz-i{border-top:1px dashed var(--line);padding:8px 0}.np-recz-i p{margin:3px 0;font-size:13.5px}.np-recz-i small{color:var(--mute)}
+.np-ries{color:#8A5A00;font-weight:600}.np-excl td{color:var(--mute);font-size:12.5px}
+.np-eq{display:flex;gap:6px}.np-eq input{flex:1 1 90px;min-width:70px}.np-eq select{flex:1 1 120px}
+.np-in-btn{display:flex;gap:6px;align-items:center}.np-in-btn select{flex:1}
+.np-extra{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.np-pm{margin:6px 0 0}.np-ur{border:0;background:transparent;font:inherit;color:var(--ink2);min-height:40px;max-width:96px;padding:0 4px}
+.np-4{grid-template-columns:repeat(4,1fr)}
+.np-plan-t td small,.np-zonas td small,.np-tabla td small{display:block;color:var(--mute);font-size:12px;font-weight:400}
+@media(max-width:700px){.np-modos{grid-template-columns:1fr}.np-4{grid-template-columns:1fr 1fr}}
+
+/* V5.3.1: rentabilidad y liquidez por separado */
+.np-conc{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 12px}.np-conc-i{display:flex;align-items:center;flex-wrap:wrap;gap:6px;background:var(--surface);border-radius:10px;padding:6px 10px}.np-conc-i small{color:var(--mute)}
+/* V5.3.1: tarjetas simples de insumos, veredicto, criterios explicados y trámites personalizados */
+.np-item-h .np-sum{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13.5px;color:var(--ink2)}.np-item-h .np-sum b{color:var(--ink)}
+.np-main{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr)}
+.np-precio{align-items:center}.np-precio input{min-width:70px}.np-precio .np-por{display:flex;align-items:center;align-self:stretch;font-weight:400;color:var(--mute);padding:0 6px;font-size:13px}
+.np-uni{border:0;border-left:1px solid var(--line);background:var(--sunk);font:inherit;font-size:14px;color:var(--ink);min-height:44px;padding:0 8px;max-width:52%;border-radius:0}
+.np-mas{margin-top:10px;border-top:1px dashed var(--line);padding-top:6px}.np-mas>summary{cursor:pointer;font-weight:600;color:var(--brand,#0A7894);font-size:14px;padding:6px 0;min-height:36px}.np-mas>summary small{color:var(--mute);font-weight:400;margin-left:6px}
+.np-mas-b{padding-top:6px}
+.np-opc{margin-top:8px}
+.np-veredicto-g{border-width:2px;border-style:solid}.np-veredicto-g h2{display:flex;align-items:center;gap:10px;margin:4px 0 6px;font-size:22px}
+.np-veredicto-g.v-ok{background:#EAF8EF;border-color:#9CD7B2}.np-veredicto-g.v-aj{background:var(--warn-soft);border-color:#E8C27A}.np-veredicto-g.v-mal{background:var(--bad-soft);border-color:#F3B4AA}
+.np-por{margin:0 0 12px;font-size:15px;color:var(--ink)}
+.np-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.np-kpis>div{background:var(--surface);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.np-kpis span{font-size:12.5px;color:var(--mute)}.np-kpis b{font-size:19px;font-family:var(--mono,inherit)}.np-kpis small{font-size:12px;color:var(--ink2)}.np-kpis .np-kpi-r b{font-size:15px;font-family:var(--body,inherit)}
+.np-est-d>summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:2px}.np-est-d>summary::-webkit-details-marker{display:none}.np-est-d>summary h3{margin:0}
+.np-crit-cnt{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.np-est.e-ok{background:#DDF3E6;color:#14603A}.np-est.e-at{background:#FFF0CC;color:#7A5200}.np-est.e-mal{background:#FBE0DC;color:#8E2A1C}
+.np-est.e-ok,.np-est.e-at,.np-est.e-mal{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.np-critc{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--surface)}.np-critc.e-mal{border-left:5px solid #D9534F}.np-critc.e-at{border-left:5px solid #E0A526}.np-critc.e-ok{border-left:5px solid #3BA86A}
+.np-critc>summary{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;list-style:none;min-height:48px}.np-critc>summary::-webkit-details-marker{display:none}
+.np-crit-t{flex:1;min-width:0;display:flex;flex-direction:column}.np-crit-t small{color:var(--mute);font-size:12.5px}.np-crit-i{display:grid;place-items:center}
+.np-crit-b{padding:0 14px 12px}.np-crit-b dl{margin:6px 0 0}.np-crit-b dt{font-weight:700;font-size:13.5px;margin-top:8px}.np-crit-b dd{margin:2px 0 0;font-size:14px}.np-crit-b dd small{display:block;color:var(--mute)}
+.np-detalle>summary{cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:4px 0;min-height:44px}
+.np-perfil-d>summary{cursor:pointer;list-style:none}.np-perfil-d>summary::-webkit-details-marker{display:none}.np-perfil-d>summary h3{margin:0 0 4px}
+.np-perfil{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.np-perfil span{background:var(--sunk);border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:12.5px}
+.np-tr-res{list-style:none;counter-reset:tr;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.np-tr-res li{counter-increment:tr;display:flex;align-items:center;gap:8px;background:var(--sunk);border-radius:10px;padding:8px 10px;font-size:13.5px}.np-tr-res li::before{content:counter(tr);font-weight:700;color:var(--mute);min-width:14px}
+.np-tr-res li.completado{background:#DDF3E6;text-decoration:line-through;color:#14603A}
+.np-tr-ic{display:grid;place-items:center}.np-tr-pq{margin:4px 0 8px}
+.np-tr-f{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}.np-tr-f>div{background:var(--sunk);border-radius:10px;padding:8px 10px}.np-tr-f dt{font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:6px}.np-tr-f dd{margin:3px 0 0;font-size:13.5px}
+.np-sinv{color:var(--mute);font-style:italic}
+.np-tr-sub{border-top:1px solid var(--line);padding:4px 0}.np-tr-sub>summary{cursor:pointer;font-weight:600;padding:8px 0;min-height:40px;display:flex;align-items:center;gap:6px}.np-tr-sub ol,.np-tr-sub ul{margin:4px 0 8px;padding-left:20px}.np-tr-sub li{margin:4px 0;font-size:14px}
+.np-tr-links{border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
+.np-tram.na{opacity:.85}.np-na>summary{cursor:pointer;font-weight:600;padding:10px 0}
+@media(max-width:700px){.np-main{grid-template-columns:1fr}.np-kpis{grid-template-columns:1fr 1fr}.np-tr-f{grid-template-columns:1fr}.np-veredicto-g h2{font-size:19px}}
+
+/* V5.3.2 */ .np-puesto .np-grid{grid-template-columns:1fr 1fr!important;gap:8px 10px}.np-puesto{padding-top:10px;padding-bottom:10px}.np-smn{margin:4px 0}
+.np-crit-ok>summary{cursor:pointer;font-weight:600;padding:10px 0;display:flex;align-items:center;gap:8px;color:#14603A;min-height:44px}
+/* V5.3.2: asistente más corto y claro (inicio, progreso, marcador en vivo, acciones) */
+body:has(.crea) .bnav{display:none}body:has(.crea) #app{padding-bottom:16px}
+.np-start{max-width:720px;margin:0 auto}.np-start-h h2{font-size:clamp(24px,5vw,32px);margin:6px 0 8px;line-height:1.15}
+.np-start-l{list-style:none;padding:0;margin:14px 0 18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.np-start-l li{display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:14px}
+.np-start-l svg{flex:none;width:22px;height:22px;color:var(--brand,#0A7894)}
+.np-start-o{display:grid;gap:12px;margin:8px 0 12px}.np-start-b{text-align:left;font:inherit;display:flex;flex-direction:column;gap:4px;border:2px solid var(--line);background:var(--surface);border-radius:16px;padding:16px 18px;cursor:pointer;min-height:64px}
+.np-start-b b{font-size:17px;color:var(--ink)}.np-start-b span{color:var(--ink2);font-size:14px}.np-start-b.prim{border-color:var(--brand,#0A7894);background:color-mix(in srgb,var(--brand,#0A7894) 8%,var(--surface))}.np-start-b.prim b::after{content:' →'}
+.np-start-b:hover,.np-start-b:focus-visible{border-color:var(--brand,#0A7894)}
+.np-paso-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.np-ej{font-size:12.5px;background:var(--warn-soft);border-radius:99px;padding:3px 10px}
+.crea .np-pasos{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;scrollbar-width:none;padding:2px 0 6px}.crea .np-pasos::-webkit-scrollbar{display:none}
+.crea .np-pasos li{flex:none}.crea .np-pasos button span{display:inline!important;font-size:12.5px;white-space:nowrap}
+.crea .np-pasos li:not(.on):not(.ok) button{opacity:.55}
+.np-marc{display:flex;align-items:center;gap:12px;width:100%;font:inherit;text-align:left;border:1px solid var(--line);border-left:5px solid #9CD7B2;border-radius:14px;background:var(--surface);padding:10px 14px;margin:8px 0 12px;cursor:pointer;flex-wrap:wrap}
+.np-marc.v-aj{border-left-color:#E0A526}.np-marc.v-mal{border-left-color:#D9534F}.np-marc-i{display:flex;flex-direction:column}.np-marc-i small{font-size:11.5px;color:var(--mute)}.np-marc-i b{font-size:16px}
+.np-marc-v{margin-left:auto;font-weight:700;font-size:13.5px}.np-marc-v::after{content:' ›';color:var(--mute)}
+.np-lead{font-size:15px;margin:0 0 10px}
+.np-total{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}.np-total span{font-size:13px;color:var(--mute)}.np-total b{font-size:24px}.np-total small{color:var(--ink2)}
+.np-acc ol{margin:6px 0;padding-left:22px}.np-acc li{margin:8px 0;display:flex;flex-direction:column;gap:3px}.np-acc li small{color:var(--ink2)}.np-acc .np-est{align-self:flex-start}
+.np-menu-t{width:100%;font-size:13.5px}.np-menu-t td small{display:block;color:var(--mute);font-size:11.5px}.np-menu-t th{font-size:12px}
+@media(max-width:700px){.crea .crea-h h2{font-size:22px;margin:2px 0}.crea .crea-h .sub{font-size:14px;margin:2px 0 8px}.np-ej{font-size:12px;padding:2px 8px}.np-ej .link{font-size:12px}.crea .np-pasos{margin-bottom:4px}.np-start-l{grid-template-columns:1fr}.np-marc-v{margin-left:0;width:100%}}
+
+/* V5.3.3: proyección de ventas */
+.np-prog{position:relative;display:flex;align-items:flex-end;gap:4px;height:120px;margin:10px 0 6px;padding:0 2px;border-bottom:1px solid var(--line)}
+.np-prog i{flex:1;background:linear-gradient(180deg,#4FB3A8,#0A7894);border-radius:5px 5px 0 0;min-width:6px}
+.np-prog b{position:absolute;left:0;right:0;border-top:2px dashed #E0A526;font-size:11px;font-weight:600;color:#7A5200;text-align:right;line-height:1;padding-top:2px}
+.np-progr h4{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0}
+.np-prog-t{width:100%;font-size:13.5px}.np-prog-t td small{display:block;color:#8E2A1C;font-size:11.5px}.np-prog-t tr.np-cap td{background:var(--warn-soft)}.np-prog-t .np-in input{min-height:36px;padding:4px 8px;max-width:110px}
+.np-comp-v{margin-top:12px}.np-comp-v h4{margin:4px 0 6px;display:flex;gap:6px;align-items:center}.np-comp-t{width:100%;font-size:13px}.np-comp-t td small{display:block;color:var(--mute);font-size:11.5px}.np-comp-t th{font-size:12px;vertical-align:bottom}
+.np-evo-g{display:flex;align-items:center;gap:4px;height:110px;margin:12px 0 4px}.np-evo-g span{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.np-evo-g span i{width:100%;border-radius:4px 4px 0 0;min-width:6px}.np-evo-g span.pos i{background:#3BA86A}.np-evo-g span.neg i{background:#D9534F;border-radius:0 0 4px 4px}
+.np-evo-g span small{font-size:10.5px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -658,6 +945,14 @@ input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(-
 <script src="finanzas-personales.js"></script>
 <script src="motor.js"></script>
 <script src="ilustraciones.js"></script>
+<script src="unidades.js"></script>
+<script src="alquileres-scz.js"></script>
+<script src="negocio-propio.js"></script>
+<script src="evaluacion.js"></script>
+<script src="formalizacion.js"></script>
+<script src="crea-negocio.js"></script>
+<script src="informe-negocio.js"></script>
+<script src="compras-ubicacion.js"></script>
 <script>
 /* ===== iconos propios (SVG en línea): no dependen de las fuentes de emoji del sistema ===== */
 const _c=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/>`,_r=(x,y,w,h,q=2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}"/>`,_p=d=>`<path d="${d}"/>`;
@@ -760,11 +1055,13 @@ Object.assign(GL, {
 });
 
 /* ===== escena ===== */
+const visBiz = b => b === 'propio' ? 'comida' : b; // el negocio propio usa las escenas de un negocio de comida
+const NOMBRES_N = b => b === 'propio' ? ['Local inicial', 'Local equipado', 'Negocio establecido', 'Negocio consolidado'] : IL.NOMBRES[b];
 const visual = (st = s) => IL.etapa(datosVisuales(st));
-function descripcion(st = s) { const d = datosVisuales(st), e = IL.etapa(d); return IL.describir(st.biz, { ...d, nivel: e.nivel, dificultades: e.dificultades }) }
+function descripcion(st = s) { const d = datosVisuales(st), e = IL.etapa(d); return IL.describir(visBiz(st.biz), { ...d, nivel: e.nivel, dificultades: e.dificultades }) }
 const stageOf = () => visual().nivel;
-const stageName = () => { const e = visual(); return IL.NOMBRES[s.biz][e.nivel] + (e.dificultades ? ' · en dificultades' : '') };
-const scene = (st = s) => IL.svg(st.biz, descripcion(st));
+const stageName = () => { const e = visual(); return NOMBRES_N(s.biz)[e.nivel] + (e.dificultades ? ' · en dificultades' : '') };
+const scene = (st = s) => IL.svg(visBiz(st.biz), descripcion(st));
 function etapaHTML() {
   const e = visual(), v = descripcion(), fl = { favorable: ' ↑', desfavorable: ' ↓', critico: ' ⚠️' }[v.estado] || ''; return `<div class="etapa"><span class="chip">Etapa: ${IL.NIVELES[e.nivel]}</span><span class="chip est-${v.estado}" title="Según el resultado del mes, la tendencia de las ventas y el riesgo">Desempeño: ${IL.ESTADOS[v.estado]}${fl}</span>${e.dificultades ? `<span class="chip mal">⚠️ En dificultades: ${e.motivos.join(', ').toLowerCase()}</span>` : ''}</div>
   <details class="more"><summary>¿Por qué se ve así? (${e.puntos} de 8 criterios)</summary><ul class="crit">${e.criterios.map(c => `<li class="${c.cumple ? 'si' : ''}">${c.texto}</li>`).join('')}</ul><p class="note">Los clientes, el inventario y los equipos de la escena salen de los resultados del motor después de cada decisión. La etapa general cambia solo con estos indicadores, no por el paso del tiempo.</p></details>`
@@ -821,12 +1118,12 @@ function irA(tab) {
 /* ===== indicadores breves ===== */
 function fmtInd(x) { return x.t === 'm' ? money(x.v) : x.t === 'm2' ? money(x.v, 2) : x.t === 'n' ? nf(x.v) : x.t === '%' ? pct(x.v) : x.t === 'sem' ? nf(x.v, 1) + ' semanas' : x.t === 'mes' ? nf(x.v, 1) + ' meses' : nf(x.v) }
 function miniHTML() {
-  const I = indicadores(s), pick = { comida: ['units', 'sales', 'res', 'cash', 'repo', 'pf'], delivery: ['units', 'sales', 'res', 'cash', 'capu', 'lost'], ecommerce: ['units', 'sales', 'res', 'cash', 'stock', 'repo'] }[s.biz];
+  const I = indicadores(s), pick = { comida: ['units', 'sales', 'res', 'cash', 'repo', 'pf'], propio: ['units', 'sales', 'res', 'cash', 'repo', 'pf'], delivery: ['units', 'sales', 'res', 'cash', 'capu', 'lost'], ecommerce: ['units', 'sales', 'res', 'cash', 'stock', 'repo'] }[s.biz];
   return `<div class="mini">${pick.map(k => I.find(x => x.k === k)).filter(Boolean).map(x => { const t = tonoInd(x); return `<div class="${t[0]}" title="${esc(x.f)}"><span>${ico(t[1])}${x.l}${x.k === 'units' || x.k === 'sales' || x.k === 'res' ? '<em>mes</em>' : ''}</span><b class="${x.v < 0 && (x.k === 'res' || x.k === 'cash') ? 'down' : ''}">${fmtInd(x)}</b></div>` }).join('')}</div>`
 }
 // SIM-1: color e ícono de cada indicador según lo que representa (solo presentación).
 function tonoInd(x) {
-  const u = { comida: 'plate', delivery: 'truck', ecommerce: 'box' }[s.biz] || 'box';
+  const u = { propio: 'plate', comida: 'plate', delivery: 'truck', ecommerce: 'box' }[s.biz] || 'box';
   return x.k === 'sales' ? ['t-ing', 'coin'] : x.k === 'res' ? [x.v < 0 ? 't-per' : 't-gan', x.v < 0 ? 'down' : 'up'] : x.k === 'cash' ? [x.v < 0 ? 't-per' : 't-caja', 'wallet'] : x.k === 'cmv' || x.k === 'op' || x.k === 'var' || x.k === 'fix' || x.k === 'merma' ? ['t-gas', 'receipt'] : x.k === 'units' ? ['', u] : x.k === 'pf' ? ['', 'user'] : x.k === 'lost' ? ['', 'warn'] : x.k === 'capu' ? ['', 'bars'] : ['', 'box']
 }
 // SIM-1: resumen de dinero de Finanzas. Usa las mismas cifras que el Detalle contable (detalleContable del motor).
@@ -843,10 +1140,11 @@ function inicioHTML() {
   const hero = `<div class="hero"><picture><source srcset="assets/logo.webp" type="image/webp"><img src="assets/logo.png" width="640" height="396" alt="Simulador de Negocios: decide, aprende, crece"></picture></div>`;
   const activa = s && s.phase !== 'end' ? `<div class="card"><div class="banner b-blue"><span class="big">📅</span><div><span class="hud-k">Partida en curso · ${B().name}</span><h3>${esc(s.name)} · mes ${s.month} de 12</h3></div></div>
    <div class="btns"><button class="btn" data-tab="sim">Continuar la partida</button></div></div>` : '';
-  if (!ui.info) return `<div class="stage">${hero}${activa}
+  if (ui.crear) return NPU.html();
+  if (!ui.info) return `<div class="stage">${hero}${activa}${NPU.localCard()}
   <div class="welcome"><span class="eyebrow">Elige tu negocio</span><h2>¿Qué negocio quieres dirigir?</h2></div>
   ${ui.tried ? `<div class="panel"><div class="head" style="margin:0"><h2>🎯 Prueba otra estrategia</h2><span class="note">la vez pasada: ${STYLES[ui.tried][0].toLowerCase()}</span></div></div>` : ''}
-  <div class="picks">${Object.entries(BIZ).map(([k, x]) => `<button class="pick t-${k}" data-act="negocio" data-k="${k}" aria-label="${x.name}: ${x.desc}">${IL.svg(k, { nivel: 0 }, { clase: 'scene' })}<div><b>${x.name}</b><span>${x.desc}</span><em>Entrar</em></div></button>`).join('')}</div></div>`;
+  ${NPU.picksHTML()}</div>`;
   const k = ui.biz, b = BIZ[k], u = ui.setup;
   return `<div class="stage"><div class="info">
   <div class="info-art">${IL.svg(k, { nivel: 0 }, { clase: 'scene' })}</div>
@@ -908,14 +1206,14 @@ function introHTML() {
   const L = LEVELS[trimestre(s.month)], b = B(), [ic, tx, cl] = situation();
   if (s.month === 1) return `<div class="card"><div class="idgrid"><div><span>👤 ${b.duenoTrabaja ? 'Dueño' : 'Director'}</span><b>${esc(s.director)}</b></div><div><span>💰 Caja inicial</span><b>${money(s.cash)}</b></div><div><span>👥 ${cap1(b.c)} habituales</span><b>${nf(met(s).cust)}</b></div>
    <div><span>🏷️ ${b.etiquetas.price}</span><b>${money(s.price, 2)}</b></div><div><span>🎯 ${cap1(b.c)} posibles</span><b>${nf(s.M)}</b></div><div><span>📅 Período</span><b>Mes 1 de 12</b></div></div>
-  ${b.duenoTrabaja ? '<p class="sub">Al comenzar trabajas solo: compras, cocinas, atiendes y cobras. No tienes empleados. Lo que retires para vivir sale de la caja del negocio y se registra en tus finanzas personales.</p>' : ''}
+  ${b.duenoTrabaja && s.emp - 1 < .05 ? '<p class="sub">Al comenzar trabajas solo: compras, cocinas, atiendes y cobras. No tienes empleados. Lo que retires para vivir sale de la caja del negocio y se registra en tus finanzas personales.</p>' : b.propio ? `<p class="sub">${b.duenoTrabaja ? `Trabajas en tu negocio junto a ${personalTxt().replace('Tú + ', '')}` : `Diriges a tu equipo: ${personalTxt()}`}. Lo que retires para vivir sale de la caja del negocio y se registra en tus finanzas personales.</p>` : ''}
   <p class="sub">Empiezas como <b>${L.n}</b>. ${L.d}</p>
-  <div class="impact i-${cl}"><b>${ic} Situación actual.</b> ${tx}</div>${planHTML()}
+  <div class="impact i-${cl}"><b>${ic} Situación actual.</b> ${tx}</div>${planHTML()}${NPU.ajustesHTML()}
   <button class="btn" data-act="go">Tomar la primera decisión</button></div>`;
   return `<div class="card"><div class="banner b-blue"><span class="big">📅</span><div><span class="hud-k">Trimestre ${trimestre(s.month)} · ${L.n}</span><h3>Empieza el mes ${s.month}</h3></div></div>
   ${(s.month - 1) % 3 === 0 ? `<p class="sub">${L.d}</p>` : ''}
   ${s.fired.length ? `<div class="why"><b>⏳ Consecuencias de decisiones anteriores</b><ul class="bul">${s.fired.map(t => `<li>${t}</li>`).join('')}</ul>${rowsHTML(s.firedRows)}</div>` : ''}
-  <div class="impact i-${cl}"><b>${ic} Situación actual.</b> ${tx}</div>${planHTML()}
+  <div class="impact i-${cl}"><b>${ic} Situación actual.</b> ${tx}</div>${planHTML()}${NPU.ajustesHTML()}
   <button class="btn" data-act="go">Ver la primera situación</button></div>`
 }
 const AREAIC = { 'Precios': '🏷️', 'Marketing': '📣', 'Flujo de caja': '💧', 'Contratación': '🧑‍💼', 'Compras': '🛒', 'Finanzas': '💰', 'Ventas': '📈', 'Endeudamiento': '🏦', 'Inventarios': '📦', 'Capacitación': '🎓', 'Clientes': '👥', 'Competencia': '⚔️', 'Reducción de costos': '✂️', 'Apertura de sucursales': '🏬', 'Nuevos productos': '🧪', 'Tecnología': '💻', 'Gestión de riesgos': '🛡️', 'Recursos humanos': '🤝', 'Publicidad': '📺', 'Expansión': '🌎', 'Inversiones': '🏗️', 'Producción': '🏭', 'Contratación y despidos': '🧑‍💼', 'Innovación': '💡' };
@@ -960,7 +1258,7 @@ function resHTML() {
   <div class="verdict ${cls}">${cls === 'neu' ? 'El negocio sigue prácticamente igual' : cls === 'up' ? 'El negocio mejoró' : 'El negocio empeoró'} · índice ${L.di >= 0 ? '+' : '−'}${nf(Math.abs(L.di), 1)}</div>
   ${L.notes.map(n => `<div class="impact i-warn">${n}</div>`).join('')}
   <div><div class="eyebrow" style="margin-bottom:6px">Impacto</div>${rowsHTML(L.rows)}</div>
-  ${vc ? `<div class="why"><b>👀 Lo que cambió en tu negocio</b><div class="cambio">${IL.svg(s.biz, vc.despues)}<div>${vc.lista.length ? `<ul>${vc.lista.map(x => `<li>${x}</li>`).join('')}</ul>` : '<p class="note">La escena no cambia: esta decisión no movió las ventas, el inventario ni los equipos de este mes.</p>'}</div></div></div>` : ''}
+  ${vc ? `<div class="why"><b>👀 Lo que cambió en tu negocio</b><div class="cambio">${IL.svg(visBiz(s.biz), vc.despues)}<div>${vc.lista.length ? `<ul>${vc.lista.map(x => `<li>${x}</li>`).join('')}</ul>` : '<p class="note">La escena no cambia: esta decisión no movió las ventas, el inventario ni los equipos de este mes.</p>'}</div></div></div>` : ''}
   ${ui.asiento ? `<details class="more"><summary>Cómo se registra en las cuentas</summary>${asientoHTML(ui.asiento.a, ui.asiento.b)}</details>` : ''}
   ${L.future.length ? `<div class="impact i-purple"><b>⏳ Impacto futuro.</b> ${dentro.length ? 'Esta decisión volverá a sentirse en el mes ' + dentro.join(' y ') + '.' : 'Sus efectos llegarían después del mes 12.'}</div>` : ''}
   <div class="why"><b>¿Qué significa?</b><span>${L.why}</span>${GL[L.d.c] ? `<button class="link" style="align-self:flex-start" data-act="gl" data-k="${L.d.c}">Aprender más: ${GL[L.d.c][0]}</button>` : ''}</div>
@@ -981,7 +1279,7 @@ function eerr(H) {
 function monthHTML() {
   const { h, prevH, why, bankrupt } = s.report, better = h.index >= prevH.index, e0 = ui.etapaAntes, e1 = stageOf();
   return `<div class="card plain"><div class="banner ${bankrupt ? 'b-red' : better ? 'b-green' : 'b-yellow'}"><span class="big">${bankrupt ? '💥' : better ? '🎉' : '📋'}</span><div><span class="hud-k">Fin del mes ${s.month}</span><h3>${bankrupt ? 'El negocio no puede seguir operando' : better ? 'El negocio mejoró respecto al mes anterior' : 'El negocio empeoró respecto al mes anterior'}</h3></div></div>
-  ${!bankrupt && e0 != null && e1 > e0 ? `<div class="grow">📈 ¡Tu negocio está creciendo! Ahora es: ${IL.NOMBRES[s.biz][e1].toLowerCase()}</div>` : ''}
+  ${!bankrupt && e0 != null && e1 > e0 ? `<div class="grow">📈 ¡Tu negocio está creciendo! Ahora es: ${NOMBRES_N(s.biz)[e1].toLowerCase()}</div>` : ''}
   <div class="rep"><div><span>📈 Ventas</span><b>${money(h.sales)}</b>${chg(h.sales, prevH.sales)}</div><div><span>💵 Resultado</span><b class="${h.profit < 0 ? 'down' : ''}">${money(h.profit)}</b>${chg(h.profit, prevH.profit)}</div>
   <div><span>🧮 ${cap1(B().u)}</span><b>${nf(h.units)}</b>${chg(h.units, prevH.units)}</div><div><span>💰 Caja</span><b>${money(h.cash)}</b>${chg(h.cash, prevH.cash)}</div><div><span>💳 Deuda</span><b>${money(h.debt)}</b>${chg(h.debt, prevH.debt, 1)}</div></div>
   <details class="more" open><summary>Estado de resultados del mes</summary><table class="ftbl"><tbody>${eerr([h]).map(([l, v, c]) => `<tr class="${c || ''}"><td>${l}</td><td class="${v < 0 ? 'down' : ''}">${money(v)}</td></tr>`).join('')}</tbody></table></details>
@@ -1039,7 +1337,7 @@ function finHTML() {
    <p class="note">Este mes venderías ${nf(m.units)} ${b.u}${be === Infinity ? '; cada venta deja pérdida.' : m.units >= be ? ', ' + pct(m.units / be - 1) + ' por encima de lo que necesitas para no perder.' : ', ' + pct(1 - m.units / be) + ' menos de lo que necesitas para no perder.'} Margen de contribución: ${money(m.mc, 2)} por ${b.uS}. Capacidad: ${nf(m.capE)} al mes.</p></div>`;
   const ev = `<div class="panel full"><div class="head"><h2>Evolución mes a mes</h2><div class="tabs" id="tabs">${[['sales', 'Ventas'], ['profit', 'Resultado'], ['units', cap1(b.u)], ['cash', 'Caja'], ['debt', 'Deuda'], ['value', 'Valor']].map(([k, l]) => `<button data-act="metric" data-k="${k}" aria-pressed="${ui.metric === k}">${l}</button>`).join('')}</div></div><div class="chart" id="chart"></div></div>`;
   return `<div class="stage"><div class="head" style="margin:0"><h2>Finanzas · ${esc(s.name)}</h2><span class="note">${s.phase === 'end' ? 'partida terminada' : 'mes ' + s.month + ' de 12'}</span></div>
-  <div class="fin">${resumenFin()}${ind}${er}${bg}${inv}${negocioPersonal()}${eq}${ev}
+  <div class="fin">${resumenFin()}${NPU.finPanel()}${ind}${er}${bg}${inv}${negocioPersonal()}${eq}${ev}
   <details class="panel more full"><summary>Parámetros iniciales y supuestos de ${b.name}</summary><table class="ftbl" style="margin-top:8px"><tbody>${b.supuestos.map(([l, v, n]) => `<tr><td>${l}<small>${n}</small></td><td>${v}</td></tr>`).join('')}</tbody></table></details></div></div>`
 }
 function negocioPersonal() { return dineroHTML() }
@@ -1168,7 +1466,7 @@ function glossary(k) {
 }
 
 /* ===== acciones del juego (el motor no dibuja; aquí se dibuja y se guarda) ===== */
-function empezar() { ui.det = null; newGame(ui.biz, ui.setup); FP.asegurar(s); ui.info = false; ui.tab = 'sim'; ACC.view = 'app'; ui.visCambio = null; onNuevaPartida(); render(); window.scrollTo(0, 0) }
+function empezar() { if (ui.biz === 'propio' && !ui.cfgPropio) { NPU.abrir(); return } ui.det = null; if (ui.biz === 'propio') s = NP.iniciar(ui.cfgPropio); else newGame(ui.biz, ui.setup); FP.asegurar(s); ui.info = false; ui.tab = 'sim'; ACC.view = 'app'; ui.visCambio = null; onNuevaPartida(); render(); window.scrollTo(0, 0) }
 function elegir(k) {
   const d = s.queue[s.qi], pre = s.pre ? s.pre.t : null, vAntes = descripcion(), cA = cuentas(s);
   choose(k); checkAch(false);
@@ -1184,11 +1482,11 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-act]'); if (!t) return; const a = t.dataset.act, k = t.dataset.k;
   if (a === 'close') { if (e.target.closest('.modal') && !e.target.closest('.btn')) return; $('modal').innerHTML = ''; return }
   if (a === 'gl') { e.stopPropagation(); glossary(k); return }
-  if (a === 'negocio') { ui.biz = k; ui.setup = {}; ui.info = true; render(); window.scrollTo(0, 0); return }
+  if (a === 'negocio') { if (!NPU.disponible(k)) return; ui.biz = k; ui.setup = {}; ui.info = true; render(); window.scrollTo(0, 0); return }
   else if (a === 'back') { ui.info = false; render(); window.scrollTo(0, 0); return }
   else if (a === 'start') { empezar(); return }
-  else if (a === 'quit') { s = null; ui.info = false; ui.tab = 'inicio'; render() }
-  else if (a === 'again') { empezar(); return }
+  else if (a === 'quit') { if (s && s.biz === 'propio' && !ACC.canSave) NPU.borrarPartidaLocal(); s = null; ui.info = false; ui.tab = 'inicio'; render() }
+  else if (a === 'again') { if (s) { ui.biz = s.biz; if (s.cfg) ui.cfgPropio = s.cfg } empezar(); return }
   else if (a === 'other') { ui.tried = styleNow(); s = null; ui.info = false; ui.tab = 'inicio'; render() }
   else if (a === 'go') { openDecision(); render() }
   else if (a === 'pick') { if (t.classList.contains('sel')) return; document.querySelectorAll('.opt').forEach(x => { x.disabled = x !== t; x.classList.toggle('dim', x !== t) }); t.classList.add('sel'); setTimeout(() => elegir(+k), 420); return }
@@ -1223,7 +1521,8 @@ const STATUS = { en_curso: ['En curso', 'i-blue'], completada: ['Completada', 'i
 function serialize() { return JSON.stringify({ ...s, queue: s.queue.map(d => ({ id: d.id, ev: !!d.ev })), last: s.last ? { ...s.last, d: { id: s.last.d.id, ev: !!s.last.d.ev } } : null, report: s.report ? { ...s.report, p: null } : null }) }
 function restore(str) {
   const o = JSON.parse(str); if (o.v !== 5) throw new Error('version');
-  const f = x => x.ev ? { ...EV.find(e => e.id === x.id), ev: true } : D.find(d => d.id === x.id);
+  if (o.biz === 'propio') { if (!o.cfg) throw new Error('estado'); NP.preparar(o.cfg) } // la ficha del negocio propio se reconstruye desde su configuración
+  const evx = (BIZ[o.biz] || {}).evExtra || [], f = x => x.ev ? { ...(EV.find(e => e.id === x.id) || evx.find(e => e.id === x.id)), ev: true } : D.find(d => d.id === x.id);
   o.queue = o.queue.map(f); if (o.last) o.last.d = f(o.last.d); FinanzasPersonales.asegurar(o); migrarEstado(o); if (o.queue.some(x => !x || !x.o)) throw new Error('estado'); return o
 }
 function gameDoc() {
@@ -1238,6 +1537,7 @@ function finalResult() {
     durationMin: Math.max(1, Math.round((Date.now() - new Date(ACC.cur.started)) / 60000)) }
 }
 async function persist() { // un guardado a la vez; si llega otro mientras tanto, se guarda de nuevo al terminar
+  NPU.guardarLocal(); // negocio propio sin cuenta: se conserva en este navegador
   if (!ACC.canSave || !ACC.cur || !s) return; const doc = gameDoc(), i = ACC.games.findIndex(g => g.id === doc.id); if (i < 0) ACC.games.unshift(doc); else ACC.games[i] = doc;
   if (ACC.busy) { ACC.dirty = true; return } ACC.busy = true;
   const r = await api('PUT', '/api/games/' + doc.id, doc), el = $('saved');
@@ -1272,7 +1572,7 @@ async function resume(id) {
 }
 
 /* --- pantallas de cuenta --- */
-const bizName = b => (BIZ[b] || {}).name || ({ delivery: 'Taxi y delivery', ecommerce: 'Venta de productos', comida: 'Comida rápida' })[b] || b;
+const bizName = b => (BIZ[b] || {}).name || ({ delivery: 'Taxi y delivery', ecommerce: 'Venta de productos', comida: 'Comida rápida', propio: 'Tu propio negocio' })[b] || b;
 function acctBar() {
   const el = $('acct'); if (!el) return;
   if (!ACC.ready) { el.innerHTML = ''; return }
@@ -1378,7 +1678,7 @@ function renderApp() {
   let html; const t = ui.tab;
   if (t === 'sim' && s) html = simHTML(); else if (t === 'fin' && s) html = finHTML(); else if (t === 'det' && s) html = detHTML(); else if (t === 'prog') html = progHTML(); else { ui.tab = 'inicio'; html = inicioHTML() }
   $('app').innerHTML = iconize(html);
-  if (ui.tab === 'inicio') { const st = $('app').firstElementChild, c = ACC.me ? resumeCard() : (!ui.info ? guestCard() : ''); if (c && st) st.insertAdjacentHTML(ACC.me ? 'afterbegin' : 'beforeend', iconize(c)) }
+  if (ui.tab === 'inicio') { const st = $('app').firstElementChild, c = ui.crear ? '' : ACC.me ? resumeCard() : (!ui.info ? guestCard() : ''); if (c && st) st.insertAdjacentHTML(ACC.me ? 'afterbegin' : 'beforeend', iconize(c)) }
   if (ui.tab === 'sim' && s) {
     if (ACC.canSave) { const h = document.querySelector('.hud-r'); if (h && !$('saved')) h.insertAdjacentHTML('beforeend', '<span id="saved" class="saved" aria-live="polite">Partida guardada</span>') }
     if (!ACC.me && s.phase === 'end') { const c = document.querySelector('#stage .card'); if (c) c.insertAdjacentHTML('beforebegin', iconize(saveCard())) }

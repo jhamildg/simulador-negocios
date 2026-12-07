@@ -673,15 +673,15 @@ function cerrarFlujo(F, st) {
 /* ===== creación de una partida ===== */
 function newGame(biz = ui.biz, setup = ui.setup) {
   const b = BIZ[biz], u = setup || {};
-  s = { v: 5, biz, name: u.name || b.def, director: u.dir || 'Tú', month: 1, cash: u.cash ?? b.cash, debt: 0, rate: .12,
+  s = { v: 5, biz, name: u.name || b.def, director: u.dir || 'Tú', month: 1, cash: u.cash ?? b.cash, debt: u.debt || 0, rate: .12,
     cust: b.cust, freq: b.freq, price: u.price ?? b.price, pref: b.price, vc: b.vc, fixedO: b.fixedO, emp: b.emp, sal: b.sal, cap: b.cap,
-    upe: b.cap / b.emp * (b.p.upe || 1.3), fin: 1, own: 1, style: { G: 0, I: 0, R: 0, C: 0 }, ach: {}, rep: 50, sat: 55, prod: 50, inno: b.inno, inno0: b.inno, g: 0, M: b.M,
+    upe: b.cap / b.emp * (b.p.upe || 1.3), fin: 1, own: 1, style: { G: 0, I: 0, R: 0, C: 0 }, ach: {}, rep: (b.ini && b.ini.rep) ?? 50, sat: (b.ini && b.ini.sat) ?? 55, prod: (b.ini && b.ini.prod) ?? 50, inno: b.inno, inno0: b.inno, g: 0, M: b.M,
     flags: {}, later: [], hist: [], log: [], used: {}, queue: [], qi: 0, phase: 'intro', last: null, fired: [], prev: null, over: 0,
-    inv: b.inventario ? { u: 0, c: b.vc * b.inventario.share } : null, compraManual: null, anticipo: 0, cxc: 0, cxp: 0,
+    inv: b.inventario ? { u: u.invU || 0, c: b.vc * b.inventario.share } : null, compraManual: null, anticipo: 0, cxc: 0, cxp: 0,
     af: b.af0.map(x => ({ ...x, acum: 0, mes: 0 })), capital: 0, resAcum: 0, distrib: 0, iueProv: 0, ebtAnio: 0, regimen: b.impuesto, mesIng: 0, mesGasto: 0, mesAjuste: 0 };
   Object.assign(s, camposV52(b));
   if (u.cust) s.cust = u.cust; // clientes al precio de referencia
-  s.capital = s.cash + afNeto(s); // patrimonio inicial = caja + equipos aportados
+  s.capital = s.cash + afNeto(s) + valorInv(s) - s.debt; // patrimonio inicial = caja + equipos + inventario aportados − deuda inicial
   if (FPm) FPm.asegurar(s);
   s.flujo = nuevoFlujo(s);
   const p0 = proj(s);
@@ -702,7 +702,7 @@ function buildMonth() {
   q = q.concat(pool).slice(0, nDec);
   if (hayEv) {
     const rk = met(s).risk, mg0 = met(s).margin, W = e => e.w(s) * (e.id === 'competidor' ? (mg0 > (s.mg0 || 0) + .05 ? 2.2 : 1) * (1 + (s.stag || 0) * .6) : 1) * ((e.id === 'remate' || e.id === 'boom') && (s.stag || 0) >= 2 ? .5 : 1) * (b.p.ev[e.id] || 1) * (e.good ? Math.max(.4, 1.5 - rk / 60) : .6 + rk / 50); // más riesgo: más probables los eventos negativos
-    const evs = EV.filter(free).filter(e => W(e) > 0); let tot = evs.reduce((a, e) => a + W(e), 0), r = rnd() * tot, ev = evs[0];
+    const evs = EV.concat(b.evExtra || []).filter(free).filter(e => W(e) > 0); let tot = evs.reduce((a, e) => a + W(e), 0), r = rnd() * tot, ev = evs[0];
     for (const e of evs) { r -= W(e); if (r <= 0) { ev = e; break } }
     q.splice(Math.min(1, q.length), 0, { ...ev, ev: true });
   }
@@ -875,6 +875,7 @@ function closeMonth() {
     rts: s.regimen === 'rts' ? { capital: p.capRTS, cat: categoriaRTS(p.capRTS), cuotaBim: p.cuotaBim, gasto: tax, pagado: pagoRTS, porPagar: s.rtsPorPagar } : null,
     pagoRTS, pagoAgui, aguiPorPagar: s.aguiPorPagar, amort: am, price: s.price, demand: p.demand, capE: p.capE, ventasAnio: s.ventasAnio,
     bal: { activo: bal.activo, pasivo: bal.pasivo, patrimonio: bal.patrimonio, A: bal.A, P: bal.P, PN: bal.PN }, flujo: fl, retirosAcum: s.pf ? s.pf.recibido : 0 };
+  if (s.cfg) { h.porc = { ini: prevH.invU ?? s.porc0 ?? 0, compradas: p.compraU, vendidas: p.units, mermas: p.mermaU, venc: s.mesVenc || 0 }; s.mesVenc = 0 } // negocio propio: consumo de insumos
   s.hist.push(h); s.bankrupt = bankrupt; s.phase = 'month'; s.prev = null; s.flujo = nuevoFlujo(s);
   s.report = { h, prevH, why, bankrupt, p };
   s.log.push({ y: s.month, yr: true, l: `Cierre del mes ${s.month}: resultado ${money(profit)}`, di: h.index - prevH.index });
@@ -913,7 +914,7 @@ function indicadores(st, h) {
   const units = x.units, sales = x.sales, precioProm = units > 0 ? sales / units : st.price, costoOp = (h ? h.otrosVar + h.fijos + h.dep : p.otrosVar + p.rd + p.personal + p.fijos + p.trib + p.dep);
   const res = h ? h.profit : p.profit, I = [];
   const add = (k, l, v, t, f) => I.push({ k, l, v, t, f });
-  if (st.biz === 'comida') {
+  if (st.biz === 'comida' || st.biz === 'propio') {
     const cc = st.vc * b.inventario.share, semana = cc * Math.max(st.units0 || 1, (h ? h.demand : p.demand)) / 4.33; // una semana de compras normales (no se dispara si la demanda cae a cero)
     add('units', 'Platos vendidos (comensales atendidos)', units, 'n', 'mín(demanda, capacidad, porciones disponibles); se supone 1 plato por visita');
     add('price', 'Precio promedio por plato', precioProm, 'm2', 'ventas ÷ platos vendidos');
@@ -972,8 +973,8 @@ function datosVisuales(st) {
 /* ===== detalle contable =====
    Explica los números del motor; no calcula resultados alternativos. Para un mes cerrado usa el registro del historial
    (lo que se guardó al cerrar); para el mes en curso usa la misma proyección que el resto de la interfaz (proj). */
-const ETQ_VAR = { comida: 'Envases y servilletas', ecommerce: 'Envío y comisión de pago', delivery: 'Costo operativo por pedido (incentivos a afiliados, pasarela de pago y soporte)' };
-const ETQ_FIJOS = { comida: 'Gas, transporte de insumos, agua, limpieza, mantenimiento y teléfono', ecommerce: 'Gastos operativos (plataforma, depósito, servicios)', delivery: 'Gastos operativos (oficina, servidores, licencias y servicios)' };
+const ETQ_VAR = { propio: 'Otros costos directos por plato', comida: 'Envases y servilletas', ecommerce: 'Envío y comisión de pago', delivery: 'Costo operativo por pedido (incentivos a afiliados, pasarela de pago y soporte)' };
+const ETQ_FIJOS = { propio: 'Alquiler, servicios, gas, transporte, publicidad, mantenimiento y otros gastos', comida: 'Gas, transporte de insumos, agua, limpieza, mantenimiento y teléfono', ecommerce: 'Gastos operativos (plataforma, depósito, servicios)', delivery: 'Gastos operativos (oficina, servidores, licencias y servicios)' };
 function mesDetalle(st, m) {
   const H = st.hist.slice(1);
   if (m != null && m !== 'actual') { const h = H.find(x => x.m === +m); if (h) return { h, cerrado: true, antiguo: h.personal === undefined } }
@@ -989,7 +990,7 @@ function detalleContable(st, m) {
   const ingresos = [L(`${capM(b.u)} vendidos`, h.units, 'unidades'), L(`Precio efectivo por ${b.uS}`, h.units > 0 ? h.sales / h.units : st.price, 'precio'), L(st.biz === 'delivery' ? 'Ingresos por comisiones' : 'Total de ventas', h.sales)];
   if (h.otrosIng) ingresos.push(L('Ingresos por decisiones', h.otrosIng)); if (h.finIng) ingresos.push(L('Intereses ganados por la caja (ingreso financiero)', h.finIng));
   const costos = [];
-  if (inv) costos.push(L(st.biz === 'comida' ? 'Ingredientes consumidos (costo de lo vendido)' : 'Costo de compra de lo vendido', h.cmv, 'costo promedio ponderado'), L(st.biz === 'comida' ? 'Mermas de ingredientes' : 'Mermas de productos', h.merma));
+  if (inv) costos.push(L(st.biz === 'comida' || st.biz === 'propio' ? 'Ingredientes consumidos (costo de lo vendido)' : 'Costo de compra de lo vendido', h.cmv, 'costo promedio ponderado'), L(st.biz === 'comida' || st.biz === 'propio' ? 'Mermas de ingredientes' : 'Mermas de productos', h.merma));
   costos.push(L(ETQ_VAR[st.biz], h.otrosVar, 'costo variable'));
   if (antiguo) costos.push(L('Gastos fijos, personal e innovación (mes cerrado antes de la revisión 5.2: sin desglose)', h.fijos));
   else {
@@ -1032,7 +1033,7 @@ function detalleContable(st, m) {
     imp.push({ n: 'Impuesto a las Transacciones (IT)', reg: 'Régimen general (Ley 843)', base: `Ingresos brutos del mes: ${money(h.sales)}`, regla: '3 % de los ingresos', calc: 0, pag: 0, pend: 0, per: 'Mensual', est: 'No modelado',
       nota: `Referencia: el IT de este mes sería ${money(h.sales * .03)} y no está incluido en el resultado. El IUE pagado puede compensarse como pago a cuenta del IT de la gestión siguiente.` });
     imp.push({ n: 'Impuesto al Valor Agregado (IVA)', reg: 'Régimen general (Ley 843)', base: 'Ventas y compras', regla: '13 % (débito fiscal en ventas − crédito fiscal en compras)', calc: 0, pag: 0, pend: 0, per: 'Mensual', est: 'No modelado',
-      nota: 'Los precios y costos del simulador se tratan como importes netos, sin IVA (la Ley 1733 de 2026 define el precio neto como el valor antes de impuestos). No se registran el IVA cobrado, el crédito fiscal ni su desfase de caja.' });
+      nota: 'La partida no modela actualmente el IVA ni el IT: los precios y costos se registran sin separar estos impuestos, y no se registran el IVA cobrado, el crédito fiscal, el IT ni su desfase de caja.' });
   }
   if (!antiguo) imp.push({ n: 'Patentes y tasas municipales', reg: 'Gobierno municipal', base: 'Supuesto del simulador', regla: 'Importe fijo mensual', calc: h.trib, pag: h.trib, pend: 0, per: 'Mensual', est: 'Modelado como gasto operativo', nota: 'Se paga el mismo mes.' });
   // flujo de caja
@@ -1050,6 +1051,7 @@ const capM = t => t ? t[0].toUpperCase() + t.slice(1) : '';
 
 /* ===== exportación para Node (pruebas) ===== */
 if (typeof module === 'object' && module.exports) {
-  module.exports = { BIZ, D, EV, LEVELS, PLAN, MES_EVENTO, MESES, CONT, RTS, IUE, VIDA, cuotaRTS, capitalRTS, categoriaRTS, SMN, CARGAS, CARGAS_T, AGUINALDO, opcion, tipoOpcion, migrarEstado, nuevoFlujo, cerrarFlujo, FLUJO_OP, detalleContable, mesDetalle, trimestre, newGame, buildMonth, openDecision, choose, closeMonth, nextMonth, avanzar, ending, proj, met, snap, balance, apply, eff, factorDemanda, elasticidad, indicadores, PENDIENTES, datosVisuales, afNeto, valorInv, depMes, T, txO, txD, tipoContable, distribuir,
+  module.exports = { BIZ, D, EV, LEVELS, PLAN, MES_EVENTO, MESES, CONT, RTS, IUE, VIDA, cuotaRTS, capitalRTS, categoriaRTS, SMN, CARGAS, CARGAS_T, AGUINALDO, opcion, tipoOpcion, migrarEstado, nuevoFlujo, cerrarFlujo, FLUJO_OP, detalleContable, mesDetalle, trimestre, newGame, buildMonth, openDecision, choose, closeMonth, nextMonth, avanzar, ending, proj, met, snap, balance, apply, eff, factorDemanda, elasticidad, indicadores, PENDIENTES, datosVisuales, afNeto, valorInv, depMes, T, txO, txD, tipoContable, distribuir, partida, money, nf, pct,
     get s() { return s }, set s(v) { s = v }, ui, setRnd(f) { Math.random = f } };
 }
+else if (typeof globalThis !== 'undefined') globalThis.__motorNP = () => ({ BIZ, VIDA, SMN, RTS, CARGAS_T, AGUINALDO, money, nf, partida, proj, newGame }); // para negocio-propio.js en el navegador
