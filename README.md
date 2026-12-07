@@ -58,6 +58,8 @@ Dentro de `backend`:
 
 - **PostgreSQL** (recomendado en producción): define `DATABASE_URL` y ejecuta `npm install` (instala el conector `pg`).
 - **SQLite** (integrado en Node, sin instalar nada): se usa si no hay `DATABASE_URL`. En un hosting, `SQLITE_PATH` debe apuntar a un disco persistente; si no, los datos se pierden en cada reinicio.
+- **En producción (`NODE_ENV=production`) el servidor no arranca sin base de datos**: hay que definir `DATABASE_URL` o, para usar SQLite a propósito, `SQLITE_PATH`. Así un error de configuración no guarda datos en un archivo temporal.
+- **Límite de intentos de acceso**: por cuenta (`LOGIN_FAILS_LIMIT`, 10 fallos cada 15 minutos; no depende de la IP) y general por visitante (`AUTH_RATE_LIMIT`, 30 cada 15 minutos). Cada navegador que ya entró a una cuenta guarda una marca firmada (`dv`) y tiene su propio contador, para que un tercero no pueda bloquear al dueño. El límite por visitante solo es fiable si se indica en `CLIENT_IP_HEADER` una cabecera que el proxy del hosting sobrescribe (en Render aún no está verificada); sin ella se usa la primera dirección de `X-Forwarded-For` como aproximación. `DEVICE_SECRET` (opcional) fija la clave de firma de la marca.
 
 Tablas: `users`, `sessions`, `games`, `game_decisions`, `user_achievements`. Se crean solas al arrancar.
 
