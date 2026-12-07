@@ -12,7 +12,7 @@ const PROD = process.env.NODE_ENV === 'production';
 const SESSION_DAYS = Math.max(1, +process.env.SESSION_DAYS || 30);
 const COOKIE = 'sid';
 const FRONTEND = path.join(__dirname, '..', 'frontend');
-const BUSINESSES = ['delivery', 'ecommerce', 'comida'];
+const BUSINESSES = ['delivery', 'ecommerce', 'comida', 'propio']; // propio: «Crea tu propio negocio» (la configuración viaja dentro del estado)
 const STATUSES = ['en_curso', 'completada', 'abandonada'];
 const ACHIEVEMENTS = ['millon', 'finanzas', 'crecer', 'innovar', 'mundo', 'sobrevivir', 'sinDeuda', 'fieles', 'lider'];
 const MAX_BODY = 400 * 1024;
@@ -49,6 +49,39 @@ function limiter(windowMs, max) {
 }
 const authLimit = limiter(15 * 60 * 1000, +process.env.AUTH_RATE_LIMIT || 30);
 const apiLimit = limiter(60 * 1000, 300);
+// Intentos fallidos por CUENTA (no dependen de la IP ni de ninguna cabecera: no se eluden cambiando cabeceras).
+// Solo cuentan los fallos, el bloqueo es temporal (15 minutos) y un acceso correcto lo reinicia.
+// Para que un tercero no pueda dejar a otra persona sin entrar, hay dos contadores por cuenta:
+//   - «desconocidos»: intentos desde navegadores que nunca entraron a esa cuenta (ahí cae quien adivina contraseñas);
+//   - «dispositivo conocido»: cada navegador que ya entró alguna vez guarda una cookie firmada (dv) y tiene su propio contador.
+// Si un atacante agota el contador de desconocidos, el dueño sigue entrando desde su navegador de siempre.
+const LOGIN_FAILS = Math.max(1, +process.env.LOGIN_FAILS_LIMIT || 10), LOGIN_WINDOW = 15 * 60 * 1000;
+const loginFails = new Map();
+setInterval(() => { const t = Date.now(); for (const [k, v] of loginFails) if (v.reset < t) loginFails.delete(k); }, LOGIN_WINDOW).unref();
+const loginBlocked = id => { const h = loginFails.get(id); return !!h && h.reset > Date.now() && h.n >= LOGIN_FAILS; };
+const loginFailed = id => { const t = Date.now(); let h = loginFails.get(id); if (!h || h.reset < t) { h = { n: 0, reset: t + LOGIN_WINDOW }; if (loginFails.size < 50000) loginFails.set(id, h); } h.n++; };
+// Cookie de dispositivo conocido: «usuario.vencimiento.firma» (HMAC-SHA256). No da acceso a nada: solo separa los contadores.
+// La clave de firma sale de DEVICE_SECRET o, si no existe, de un secreto que el servidor ya tiene y que no cambia al reiniciar
+// (la cadena de la base de datos). Sin ninguno de los dos se usa una clave al azar: las cookies dejan de valer al reiniciar.
+const DEVICE_COOKIE = 'dv', DEVICE_DAYS = 180;
+const DEVICE_KEY = crypto.createHash('sha256').update('dispositivo|' + (process.env.DEVICE_SECRET || process.env.DATABASE_URL || crypto.randomBytes(32).toString('hex'))).digest();
+const firmaDisp = (uid, exp) => crypto.createHmac('sha256', DEVICE_KEY).update(uid + '.' + exp).digest('base64url');
+const cookieDisp = uid => { const exp = Date.now() + DEVICE_DAYS * 864e5; return `${DEVICE_COOKIE}=${uid}.${exp}.${firmaDisp(uid, exp)}; Path=/; HttpOnly; SameSite=Lax; Expires=${new Date(exp).toUTCString()}${PROD ? '; Secure' : ''}`; };
+function dispositivoDe(cookieHeader) { // id del usuario al que pertenece la cookie, o null si falta, venció o la firma no coincide
+  const m = /(?:^|;\s*)dv=([0-9a-f-]{36})\.(\d{13})\.([A-Za-z0-9_-]{43})(?:;|$)/.exec(cookieHeader || ''); if (!m || +m[2] < Date.now()) return null;
+  const a = Buffer.from(m[3]), b = Buffer.from(firmaDisp(m[1], m[2])); return a.length === b.length && crypto.timingSafeEqual(a, b) ? { uid: m[1], firma: m[3].slice(0, 16) } : null;
+}
+
+// IP del visitante: sirve solo para repartir el límite general por visitante, NO es la defensa contra adivinar contraseñas
+// (esa es el límite por cuenta, que no usa la IP). X-Forwarded-For lo puede inventar el visitante, y todavía no está verificado
+// qué cabecera sobrescribe el proxy de Render: por eso no se confía en ninguna por defecto. Cuando se verifique, se indica en
+// CLIENT_IP_HEADER y el límite por IP pasa a ser fiable. Mientras tanto se usa, como hasta ahora, la primera dirección de
+// X-Forwarded-For como aproximación (un visitante normal cae en su propio grupo; quien la falsifica solo evita este límite general).
+const IP_HEADER = (process.env.CLIENT_IP_HEADER || '').toLowerCase();
+function clientIp(req) {
+  if (PROD && IP_HEADER) { const v = String(req.headers[IP_HEADER] || '').trim(); if (v && !v.includes(',') && v.length <= 45) return v; }
+  return (PROD && !IP_HEADER && String(req.headers['x-forwarded-for'] || '').split(',')[0].trim().slice(0, 45)) || req.socket.remoteAddress || '';
+}
 
 const SECURITY_HEADERS = {
   'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'",
@@ -58,6 +91,10 @@ const SECURITY_HEADERS = {
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json', '.ico': 'image/x-icon', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8' };
 
 async function main() {
+  // En producción no se arranca «en silencio» con un archivo SQLite temporal: si falta DATABASE_URL hay que elegir SQLite
+  // expresamente con SQLITE_PATH (un disco persistente). Así un error de configuración no guarda datos que se pierden al reiniciar.
+  if (PROD && !process.env.DATABASE_URL && !process.env.SQLITE_PATH)
+    throw new Error('Falta DATABASE_URL. En producción el servidor no arranca sin base de datos: define DATABASE_URL (PostgreSQL) o, si de verdad quieres SQLite, define SQLITE_PATH apuntando a un disco persistente.');
   const db = await connect();
   const q = db.query;
   for (const email of (process.env.ADMIN_EMAILS || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean)) await q("UPDATE users SET role='ADMIN' WHERE email=?", [email]);
@@ -75,7 +112,7 @@ async function main() {
   async function startSession(ctx, userId) {
     const token = crypto.randomBytes(32).toString('base64url'), expires = new Date(Date.now() + SESSION_DAYS * 864e5);
     await q('INSERT INTO sessions (token_hash,user_id,created_at,expires_at) VALUES (?,?,?,?)', [sha256(token), userId, now(), expires.toISOString()]);
-    ctx.cookie = `${COOKIE}=${token}; Path=/; HttpOnly; SameSite=Lax; Expires=${expires.toUTCString()}${PROD ? '; Secure' : ''}`;
+    ctx.cookie = [`${COOKIE}=${token}; Path=/; HttpOnly; SameSite=Lax; Expires=${expires.toUTCString()}${PROD ? '; Secure' : ''}`, cookieDisp(userId)]; // la sesión y la marca de dispositivo conocido
   }
   const needUser = ctx => ctx.user || fail(401, 'Inicia sesión para continuar.');
   const needAdmin = ctx => { needUser(ctx); if (ctx.user.role !== 'ADMIN') fail(403, 'Acceso denegado.'); return ctx.user; };
@@ -116,8 +153,12 @@ async function main() {
       if (!authLimit(ctx.ip)) fail(429, 'Demasiados intentos. Espera unos minutos y vuelve a probar.');
       const ident = str(ctx.body.id, 160).toLowerCase(), password = typeof ctx.body.password === 'string' ? ctx.body.password.slice(0, 200) : '';
       const u = ident ? (await q('SELECT * FROM users WHERE email=? OR username_lc=?', [ident, ident]))[0] : null;
+      // contador de la cuenta: el del dispositivo conocido (si este navegador ya entró a esta cuenta) o el de desconocidos
+      const conocido = u && ctx.dispositivo && ctx.dispositivo.uid === u.id, cuenta = u ? 'u:' + u.id : 'x:' + ident, llave = conocido ? cuenta + ':d:' + ctx.dispositivo.firma : cuenta;
+      if (ident && loginBlocked(llave)) fail(429, 'Demasiados intentos. Espera unos minutos y vuelve a probar.'); // igual exista o no la cuenta
       const ok = await verifyPassword(password, u ? u.password_hash : DUMMY_HASH);
-      if (!u || !ok) fail(401, 'Usuario o contraseña incorrectos.'); // mismo mensaje exista o no la cuenta
+      if (!u || !ok) { if (ident) loginFailed(llave); fail(401, 'Usuario o contraseña incorrectos.'); } // mismo mensaje exista o no la cuenta
+      loginFails.delete(llave);
       await q('UPDATE users SET last_seen=? WHERE id=?', [now(), u.id]);
       await startSession(ctx, u.id);
       return { user: publicUser(u), achievements: await achievementsOf(u.id) };
@@ -207,7 +248,7 @@ async function main() {
     });
   }
   async function api(req, res, url) {
-    const ctx = { status: 200, params: {}, body: {}, ip: (PROD && String(req.headers['x-forwarded-for'] || '').split(',')[0].trim()) || req.socket.remoteAddress || '' };
+    const ctx = { status: 200, params: {}, body: {}, ip: clientIp(req), dispositivo: dispositivoDe(req.headers.cookie) };
     const send = (status, data) => { res.writeHead(status, { ...SECURITY_HEADERS, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...(ctx.cookie ? { 'Set-Cookie': ctx.cookie } : {}) }); res.end(JSON.stringify(data)); };
     try {
       if (!apiLimit(ctx.ip)) fail(429, 'Demasiadas peticiones. Espera un momento.');
